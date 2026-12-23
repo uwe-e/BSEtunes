@@ -9,12 +9,12 @@ using BSEtunes.Infrastructure.Repositories;
 using BSEtunes.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Any;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using MySqlConnector;
 using Serilog;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
+using System.Text.Json.Nodes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -197,9 +197,9 @@ try
         var albumSortNames = Enum.GetNames<AlbumSortOption>();
         options.MapType<AlbumSortOption>(() => new OpenApiSchema
         {
-            Type = "string",
+            Type = JsonSchemaType.String,
             Enum = albumSortNames
-                .Select(name => (IOpenApiAny)new OpenApiString(name))
+                .Select(name => (JsonNode)JsonValue.Create(name)!)
                 .ToList()
         });
 
@@ -213,17 +213,11 @@ try
             BearerFormat = "JWT"
         });
 
-        options.AddSecurityRequirement(new OpenApiSecurityRequirement
+        options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
         {
         {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme, Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
+            new OpenApiSecuritySchemeReference("Bearer", document, null),
+            new List<string>()
         }
         });
 

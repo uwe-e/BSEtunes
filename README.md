@@ -1,6 +1,6 @@
 # BSEtunes
 
-A self-hosted music streaming backend built with ASP.NET Core 9. It exposes a RESTful API for browsing albums, tracks, playlists, genres, play history, and file streaming, secured with JWT-based authentication and refresh-token support backed by ASP.NET Core Identity.
+A self-hosted music streaming backend built with ASP.NET Core 10. It exposes a RESTful API for browsing albums, tracks, playlists, genres, play history, and file streaming, secured with JWT-based authentication and refresh-token support backed by ASP.NET Core Identity.
 
 ## Repository
 
@@ -13,12 +13,12 @@ A self-hosted music streaming backend built with ASP.NET Core 9. It exposes a RE
 ```
 BSEtunes.sln
 ├── src/
-│   ├── BSEtunes.Api            # ASP.NET Core Web API – entry point (.NET 9)
+│   ├── BSEtunes.Api            # ASP.NET Core Web API – entry point (.NET 10)
 │   ├── BSEtunes.Application    # Application services and AutoMapper profiles
 │   ├── BSEtunes.Contracts      # Shared DTOs, enums, interfaces
 │   ├── BSEtunes.Domain         # Domain entities
 │   ├── BSEtunes.Identity       # ASP.NET Core Identity + JWT bearer auth
-│   └── BSEtunes.Infrastructure # EF Core (MySQL via Pomelo), repositories, file access
+│   └── BSEtunes.Infrastructure # EF Core (MySQL via (Microting)Pomelo), repositories, file access
 ├── BSEtunes.UnitTests          # xUnit unit tests
 └── deployment/                 # Deployment scripts and configuration
 ```
@@ -27,11 +27,11 @@ BSEtunes.sln
 
 | Area | Technology |
 |---|---|
-| Runtime | .NET 9 |
-| Web Framework | ASP.NET Core 9 Web API |
-| ORM | Entity Framework Core 9 – Pomelo MySQL |
+| Runtime | .NET 10 |
+| Web Framework | ASP.NET Core 10 Web API |
+| ORM | Entity Framework Core 10 – (Microting)Pomelo MySQL |
 | Authentication | ASP.NET Core Identity + JWT Bearer + Refresh Tokens |
-| Object Mapping | AutoMapper 16 |
+| Object Mapping | AutoMapper 17 |
 | Logging | Serilog (Console + rolling File sink) |
 | API Documentation | Swashbuckle / Swagger UI |
 | Secrets (Production) | Azure Key Vault (certificate-based) |
@@ -40,9 +40,9 @@ BSEtunes.sln
 
 ## Prerequisites
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - MySQL or MariaDB server – two databases required (music records + ASP.NET Identity)
-- **Production only:** IIS with the [ASP.NET Core Hosting Bundle for .NET 9](https://dotnet.microsoft.com/download/dotnet/9)
+- **Production only:** IIS with the [ASP.NET Core Hosting Bundle for .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ---
 
@@ -167,8 +167,7 @@ explicitly with `-SharedScriptsPath`.
 ### Prerequisites on the target server
 
 - Windows Server with IIS installed
-- Microsoft .NET 9 - Windows Server Hosting
-- [Microsoft .NET Runtime - 9 (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-9.0.20-windows-x64-installer?cid=getdotnetcore)
+- Microsoft .NET 10 - Windows Server Hosting
 - An IIS application pool and website already created for the API
 - The deployment user has write permissions on the IIS site folder and the backup folder
 
